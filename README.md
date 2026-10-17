@@ -9,17 +9,17 @@ Team: **I054 Anumay Pandey · I023 Yash Garg · I037 Yash Kothari**
 3. Paste your free Groq API key when asked (or press Enter for demo mode). It is saved in `.env`, so you only do this once.
 4. The app opens in your browser at http://localhost:8000. Close the black window to stop it.
 
-The first run takes a few minutes to install packages; after that it starts in seconds. On Mac/Linux run `./start.sh`.
+The first run takes a few minutes to install packages. After that it starts in seconds. On Mac/Linux run `./start.sh`.
 To change the key: `python launch.py --key`. To add the subsidy-document search (large download): `python launch.py --rag`.
-If the AI model cannot start (wrong key, no internet), the app opens in demo mode and a yellow bar says why.
+If the AI model cannot start (wrong key, no internet), the app falls back to demo mode and a yellow bar says why.
 
 **Public link for anyone:** double-click **`Share KisanMitra (public link).bat`**. After a few seconds the window shows
 a link like `https://some-words.trycloudflare.com` that works on any phone or computer, anywhere, while that window
-stays open (it uses a free Cloudflare quick tunnel; the link changes each time). Each visitor can ask 20 questions per
+stays open. It uses a free Cloudflare quick tunnel, so the link changes each time. Each visitor can ask 20 questions per
 hour so your Groq key is not used up.
 
 **On your phone:** double-click **`Start KisanMitra (phone).bat`** instead. The window shows an address like
-`http://192.168.1.5:8000`; open it on a phone connected to the same Wi-Fi (allow the firewall prompt on the PC).
+`http://192.168.1.5:8000`. Open that on a phone on the same Wi-Fi (allow the firewall prompt on the PC).
 
 ## Problem
 A tractor dealership answers the same questions all day: which machine fits a farmer's budget and land, what the EMI is after subsidy, whether a spare part is in stock, what a customer's machine was last serviced for, whether the next three days are dry enough to spray, and what a government scheme allows. The answers live in different places: a stock and service database, a weather service, a market price service, a subsidy PDF and a calculator. KisanMitra is an LLM **agent** that decides which of those sources to call, in what order, and combines them into one answer, without inventing any figure itself.
@@ -80,7 +80,7 @@ python server.py                     # open http://localhost:8000
 ```
 Every tool call appears in the chat as the agent makes it (tool, arguments, result), followed by the answer and the
 structured `AdviceCard` (key figures, confidence, data gaps). Without `GROQ_API_KEY` the server starts in **demo mode**:
-a rule-based router calls the same real tools so the UI can be tried offline; the header shows which mode is active.
+a rule-based router calls the same real tools so the UI can be tried offline. The header shows which mode is active.
 For frontend development run `python server.py` and `cd frontend && npm run dev` (Vite proxies `/api` to port 8000).
 `python tests/test_server.py` checks the API, including tool-call streaming with the scripted LLM.
 
